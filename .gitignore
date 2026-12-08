@@ -1,0 +1,10 @@
+# Godot
+.godot/
+/android/
+*.translation
+export.cfg
+export_credentials.cfg
+# The Thicket SDK is copied in by tools/sync-sdk.sh
+addons/thicket_sdk/
+# Blender backups
+*.blend1

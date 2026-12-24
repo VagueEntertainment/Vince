@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cc472the4kxlh"]
+
+[ext_resource type="PackedScene" path="res://components/side_panel.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/avatar_select.gd" id="2"]
+[ext_resource type="Texture2D" path="res://graphics/avatar.png" id="3"]
+
+[node name="AvatarSelect" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Tab1" parent="Frame"]
+text = "Avatars"
+
+[node name="Tab2" parent="Frame"]
+text = "Backgrounds"
+
+[node name="Tab3" parent="Frame"]
+text = "Shop"
+
+[node name="Icon" parent="Handle/IconSpot"]
+texture = ExtResource("3")
+
+[node name="Avatars" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0153
+anchor_right = 0.9847
+anchor_bottom = 1.0
+visible = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="AvatarsTiles" type="GridContainer" parent="Frame/Views/Avatars"]
+unique_name_in_owner = true
+columns = 4
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="Backgrounds" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="BackgroundTiles" type="VBoxContainer" parent="Frame/Views/Backgrounds"]
+unique_name_in_owner = true
+theme_override_constants/separation = 0
+
+[node name="Shop" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0153
+anchor_right = 0.9847
+anchor_bottom = 1.0
+visible = false
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="ShopTiles" type="GridContainer" parent="Frame/Views/Shop"]
+unique_name_in_owner = true
+columns = 4
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="SearchLabel" parent="Frame/SearchLine"]
+theme_type_variation = &"LightLabel"
+
+[node name="Search" parent="Frame/SearchLine"]
+placeholder_text = "Search for Artist or theme"
+
+

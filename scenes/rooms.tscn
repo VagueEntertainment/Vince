@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b80sriuqllp0x"]
+
+[ext_resource type="PackedScene" path="res://components/side_panel.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/rooms.gd" id="2"]
+[ext_resource type="Texture2D" path="res://graphics/home.png" id="3"]
+[ext_resource type="Texture2D" path="res://graphics/add.svg" id="4"]
+
+[node name="Rooms" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Tab1" parent="Frame"]
+text = "Areas"
+
+[node name="Tab2" parent="Frame"]
+text = "Address Book"
+
+[node name="Tab3" parent="Frame"]
+text = "Find People"
+
+[node name="Icon" parent="Handle/IconSpot"]
+texture = ExtResource("3")
+
+[node name="Areas" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="AreasRows" type="VBoxContainer" parent="Frame/Views/Areas"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="AddressBook" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="AddressBookRows" type="VBoxContainer" parent="Frame/Views/AddressBook"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="FindPeople" type="ScrollContainer" parent="Frame/Views"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="FindPeopleRows" type="VBoxContainer" parent="Frame/Views/FindPeople"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Search" parent="Frame/SearchLine"]
+placeholder_text = "Search for Room based on users"
+
+[node name="AddRoom" type="Button" parent="Frame/SearchLine/End"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.98
+anchor_bottom = 0.98
+theme_type_variation = &"SquareButton"
+focus_mode = 0
+action_mode = 0
+
+[node name="Icon" type="TextureRect" parent="Frame/SearchLine/End/AddRoom"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+texture = ExtResource("4")
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Handle" parent="."]
+anchor_top = 0.196
+anchor_bottom = 0.396
+
+[connection signal="text_changed" from="Frame/SearchLine/Search" to="." method="_on_search_text_changed"]
+[connection signal="pressed" from="Frame/SearchLine/End/AddRoom" to="." method="_on_add_room_pressed"]
+[connection signal="state_changed" from="." to="." method="_on_state_changed"]

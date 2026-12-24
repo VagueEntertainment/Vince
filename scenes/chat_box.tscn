@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://p6quagftd652"]
+
+[ext_resource type="Script" path="res://scenes/chat_box.gd" id="1"]
+
+[node name="ChatBox" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Log" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0248
+anchor_right = 0.9752
+anchor_bottom = 0.94
+clip_contents = true
+modulate = Color(1, 1, 1, 0.7)
+theme_type_variation = &"ChatBack"
+mouse_filter = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Log"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.98
+anchor_bottom = 0.98
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Log/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="RoomId" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Tick" type="Timer" parent="."]
+wait_time = 0.01
+autostart = true
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="timeout" from="Tick" to="." method="_on_tick_timeout"]

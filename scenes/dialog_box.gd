@@ -1,34 +1,20 @@
 extends Control
 ## Dialog_Box.qml: the line being said, "speaker: message", which fades out after a while.
 
-var _back: Panel
-var _text: Label
-var _fadeout: Timer
 var _last := ""
 
 func _ready() -> void:
-	mouse_filter = MOUSE_FILTER_IGNORE
-	_back = VinceUI.rect(Color(0.1, 0.1, 0.1, 0.8), 8)
-	_back.clip_contents = true
-	_back.modulate.a = 0.0
-	add_child(_back)
-	_text = VinceUI.label("", Color.WHITE, 14, true)
-	_back.add_child(_text)
-	_fadeout = Timer.new()
-	_fadeout.one_shot = true
-	_fadeout.timeout.connect(func(): VinceUI.animate(_back, "modulate:a", 0.0))
-	add_child(_fadeout)
-	resized.connect(_layout)
-	Vince.changed.connect(func(prop, _v):
-		if prop in [&"currentmessage", &"speaker"]:
-			_refresh())
-	_layout()
+	Vince.changed.connect(_on_vince_changed)
 
-func _layout() -> void:
-	VinceUI.place(_back, Vector2.ZERO, size)
-	var m = size.y * 0.01
-	VinceUI.place(_text, Vector2(m, m), size * 0.98)
-	VinceUI.font_size(_text, size.y * 0.2)
+func _on_vince_changed(prop:StringName, _value) -> void:
+	if prop in [&"currentmessage", &"speaker"]:
+		_refresh()
+
+func _on_resized() -> void:
+	VinceUI.font_size(%Said, size.y * 0.2)
+
+func _on_fadeout_timeout() -> void:
+	VinceUI.animate(%Back, "modulate:a", 0.0)
 
 func _refresh() -> void:
 	var msg = Vince.currentmessage
@@ -36,7 +22,7 @@ func _refresh() -> void:
 	if t == _last:
 		return
 	_last = t
-	_text.text = t
-	VinceUI.animate(_back, "modulate:a", 1.0)
+	%Said.text = t
+	VinceUI.animate(%Back, "modulate:a", 1.0)
 	var ms = 400 * msg.length()  # starts over for each line: a QML timer does when its interval changes
-	_fadeout.start((ms if ms > 1500 else ms + 1000) / 1000.0)
+	%Fadeout.start((ms if ms > 1500 else ms + 1000) / 1000.0)

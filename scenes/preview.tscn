@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://ktsyxkqf0cx7"]
+
+[ext_resource type="Script" path="res://scenes/preview.gd" id="1"]
+
+[node name="Preview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Back" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"PreviewBack"
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="Back"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01
+anchor_right = 0.31
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Details" type="VBoxContainer" parent="Back"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31
+anchor_right = 1.01
+mouse_filter = 2
+
+[node name="ThemeName" type="Label" parent="Back/Details"]
+unique_name_in_owner = true
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[node name="Artist" type="Label" parent="Back/Details"]
+unique_name_in_owner = true
+text = "Artist: Benjamin Flanagin"
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[node name="Date" type="Label" parent="Back/Details"]
+unique_name_in_owner = true
+text = "Date: 5-17-16"
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[node name="OtherWorks" type="Label" parent="Back/Details"]
+unique_name_in_owner = true
+text = "Other works: www.example.com"
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[node name="Rule" type="Panel" parent="Back/Details"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+theme_type_variation = &"Rule"
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="Back/Details"]
+unique_name_in_owner = true
+text = "Discription:
+ default discription"
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[connection signal="resized" from="." to="." method="_on_resized"]

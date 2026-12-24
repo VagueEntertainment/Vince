@@ -33,7 +33,7 @@ func _ready() -> void:
 	_size_window()
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	bg = _add(Background.new(), self)
-	heart = VinceUI.label("", Color.BLACK, 14)
+	heart = VinceUI.label("", Color.BLACK)
 	heart.clip_text = false
 	add_child(heart)
 	window_container = Control.new()

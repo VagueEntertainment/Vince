@@ -15,6 +15,7 @@ func wait(secs:float) -> void:
 	await get_tree().create_timer(secs).timeout
 
 func _ready() -> void:
+	get_window().size = Vector2i(1280, 720)  # headless starts at 64x64, where nothing fits
 	main = load("res://scenes/main.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(main)
 	await wait(0.3)
@@ -57,6 +58,29 @@ func _ready() -> void:
 	check(">> moves this user right", Vince.ava[0].locale == 2)
 	await say.call("   ")
 	check("an empty line isn't stored", Vince.chatlog.size() == 4, Vince.chatlog.size())
+	entry._field.edit()
+	entry._field.text = " "
+	entry._field.text_submitted.emit(" ")
+	check("Enter leaves the line being typed, for the next one", entry._field.keep_editing_on_text_submit)
+	check("the room id shows in the corner", main.chatbox._room.size.x > 50, main.chatbox._room.size)
+
+	# The look of the original
+	check("unselected tabs are QML's gray, under the page", main.chat_controls.tabs[1].button.get_theme_stylebox("panel").bg_color.is_equal_approx(Color("808080")) \
+		and main.chat_controls.page.get_index() > main.chat_controls.tabs[1].button.get_index())
+	check("text fields are white", entry._field.get_theme_stylebox("normal").bg_color == Color.WHITE)
+	main.avatar_preview.avatheme = "venessa"
+	await wait(0.1)
+	check("the preview names its theme", main.avatar_preview._title.text == "venessa" \
+		and main.avatar_preview._title.size.y >= main.avatar_preview._title.get_line_height())
+	main.os_connect.set_state("Show")
+	for m in ["login", "create"]:
+		main.os_connect.set_mode(m)
+		await wait(0.1)
+		var box = main.os_connect.get_global_rect()
+		check("the %s fields fit, clear of the buttons" % m, box.encloses(main.os_connect._title.get_global_rect()) \
+			and !main.os_connect._password.get_global_rect().intersects(main.os_connect._cancel.get_global_rect()),
+			[box, main.os_connect._title.get_global_rect(), main.os_connect._password.get_global_rect(), main.os_connect._cancel.get_global_rect()])
+	main.os_connect.set_state("Hide")
 
 	# Background (Avatar_Select's Backgrounds tile)
 	Vince.themename = "default"
@@ -103,6 +127,7 @@ func _ready() -> void:
 	Vince.currentframe = 1
 	entry._toggle_play()
 	check("play starts playback", Vince.playing == 1)
+	check("everyone is back in their opening place", Vince.ava[0].locale == 1 and Vince.ava[1].locale == 2 and Vince.ava[0].emotion == "blank")
 	await wait(0.2)
 	check("play wipes the log", Vince.chatlog.size() <= 1, Vince.chatlog.size())
 	var end = Time.get_ticks_msec() + 40000

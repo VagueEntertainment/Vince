@@ -23,12 +23,12 @@ var _code: Label
 const ABOUT = "VINCE uses the Thicket network for background services. Your password never leaves this device, and your email address is stored encrypted, so only you can read it. Everything else is done through your user ID."
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", VinceUI.box(Color.WHITE, 8, Color.GRAY, 10))
+	add_theme_stylebox_override("panel", VinceUI.box(Color.WHITE, 8, VinceUI.GRAY, 10))
 	_logo = VinceUI.image(VinceUI.tex("res://addons/thicket_sdk/imgs/thicket.png"))
 	_logo.modulate.a = 0.2
 	add_child(_logo)
 	_column = VBoxContainer.new()
-	_column.add_theme_constant_override("separation", 13)
+	_column.add_theme_constant_override("separation", 9)  # Auth.qml's 13, less for the password it didn't have
 	add_child(_column)
 	_title = _text("Thicket Connect")
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -48,7 +48,9 @@ func _ready() -> void:
 	_password.placeholder_text = "at least 10 characters"
 	_password.text_submitted.connect(func(_t): _on_okay())
 	_switch = Button.new()
-	_switch.flat = true
+	for s in ["normal", "hover", "pressed"]:
+		_switch.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+	_switch.add_theme_color_override("font_hover_color", Color.BLACK)
 	_switch.add_theme_color_override("font_color", Color.DIM_GRAY)
 	_switch.pressed.connect(func(): set_mode("login" if mode == "create" else "create"))
 	_column.add_child(_switch)
@@ -58,7 +60,7 @@ func _ready() -> void:
 	_okay = _button("Okay", _on_okay)
 	_cancel = _button("Cancel", func(): get_tree().quit())
 	_build_code_page()
-	VinceNet.auth_message.connect(func(t): _info.text = t)
+	VinceNet.auth_message.connect(_message)
 	VinceNet.recovery_code.connect(_show_code)
 	Vince.ui_request.connect(func(what, arg):
 		if what == &"auth":
@@ -81,7 +83,7 @@ func _text(t:String, wrap := false) -> Label:
 func _rule() -> ColorRect:
 	var r = ColorRect.new()
 	r.color = Color.LIGHT_GRAY
-	r.custom_minimum_size.y = 4
+	r.custom_minimum_size.y = 1
 	return r
 
 func _field() -> LineEdit:
@@ -98,7 +100,7 @@ func _button(t:String, on_click:Callable) -> Panel:
 	b.add_child(l)
 	add_child(b)
 	VinceUI.mouse_area(b, on_click, func():
-		VinceUI.recolor(b, Color.GRAY)
+		VinceUI.recolor(b, VinceUI.GRAY)
 		l.add_theme_color_override("font_color", Color.WHITE), func():
 		VinceUI.recolor(b, Color.WHITE)
 		l.add_theme_color_override("font_color", Color.BLACK))
@@ -146,7 +148,12 @@ func set_mode(m:String) -> void:
 	_switch.text = "I already have an account" if m == "create" else "Make a new account"
 	if m == "login" and _username.text == "":
 		_username.text = Vince.username
-	_info.text = ""
+	_message("")
+	_layout()
+
+func _message(t:String) -> void:
+	_info.text = t
+	_info.visible = t != ""  # an empty line would push the fields under the buttons
 
 func set_state(s:String) -> void:
 	state = s
@@ -155,7 +162,7 @@ func set_state(s:String) -> void:
 		_username.grab_focus()
 
 func _on_okay() -> void:
-	_info.text = "checking"
+	_message("checking")
 	VinceNet.oseed_auth(_username.text, _email.text, _password.text, mode)
 
 func _layout() -> void:
@@ -167,14 +174,14 @@ func _layout() -> void:
 	VinceUI.font_size(_title, w * 0.07)
 	for l in _column.get_children():
 		if l is Label and l != _title:
-			VinceUI.font_size(l, maxf(12, w * 0.025))
+			VinceUI.font_size(l, VinceUI.TEXT if l in [_about, _info] else w * 0.03)
 		elif l is LineEdit:
 			l.custom_minimum_size.x = w * 0.80
 		elif l is ColorRect:
-			l.custom_minimum_size.y = maxf(2, size.y * 0.01)
+			l.custom_minimum_size.y = 3
 	_about.custom_minimum_size.x = w * 0.90
 	_column.size = Vector2(w * 0.90, 0)
-	_column.position = Vector2(w * 0.05, maxf(10, (size.y - _column.get_combined_minimum_size().y) * 0.5) - size.y * 0.05)
+	_column.position = Vector2(w * 0.05, maxf(10, (size.y - _column.get_combined_minimum_size().y) * 0.5))
 	var bw = w * 0.20
 	var bh = size.y * 0.10
 	VinceUI.place(_okay, Vector2(w - 20 - bw, size.y - 20 - bh), Vector2(bw, bh))

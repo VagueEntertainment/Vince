@@ -17,6 +17,7 @@ This is the Godot 4.6 port of the original Qt Quick app, which is kept in `legac
 | `src/ui.gd` | shared view helpers |
 | `scenes/*.gd` | one view per QML file (main, background, chat_box, avatar_area, dialog_box, chat_entry, preview, rooms, avatar_select, request, auth, vince_welcome), plus password_prompt |
 | `themes/`, `graphics/` | the original art |
+| `themes/vince.tres` | what Qt gave the original: the system's font at its size, white text fields, plain buttons |
 
 ## Testing
 - `XDG_DATA_HOME=$(mktemp -d) godot --headless --path . res://tests/smoke_test.tscn`: the offline features, through the real views.

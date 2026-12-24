@@ -21,7 +21,7 @@ var handle_offset := 0.0
 var _tween: Tween
 
 func build(tab_names:Array, icon:String, search_color:Color, placeholder:String) -> void:
-	frame = VinceUI.rect(Color.GRAY, 0, Color(0.5, 0.5, 0.5, 0.6), 5)
+	frame = VinceUI.rect(VinceUI.GRAY, 0, Color(0.5, 0.5, 0.5, 0.6), 5)
 	frame.mouse_filter = MOUSE_FILTER_STOP
 	add_child(frame)
 	page = VinceUI.rect(Color.LIGHT_GRAY)
@@ -30,7 +30,7 @@ func build(tab_names:Array, icon:String, search_color:Color, placeholder:String)
 	watermark.modulate.a = 0.4
 	page.add_child(watermark)
 	for i in tab_names.size():
-		var b = VinceUI.rect(Color.GRAY, 8)
+		var b = VinceUI.rect(VinceUI.GRAY, 8)
 		var l = VinceUI.label(tab_names[i])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -38,7 +38,8 @@ func build(tab_names:Array, icon:String, search_color:Color, placeholder:String)
 		frame.add_child(b)
 		VinceUI.mouse_area(b, show_tab.bind(i))
 		tabs.append({"button": b, "label": l, "view": null})
-	handle = VinceUI.rect(Color.GRAY, 8, Color(0.5, 0.5, 0.5, 0.6), 5)
+	frame.move_child(page, -1)  # over the bottom of the tabs, as in the original
+	handle = VinceUI.rect(VinceUI.GRAY, 8, Color(0.5, 0.5, 0.5, 0.6), 5)
 	add_child(handle)
 	handle_icon = VinceUI.image(VinceUI.tex(icon))
 	handle.add_child(handle_icon)
@@ -67,7 +68,7 @@ func show_tab(i:int) -> void:
 	for j in tabs.size():
 		if tabs[j].view:
 			tabs[j].view.visible = j == i
-		VinceUI.recolor(tabs[j].button, Color.LIGHT_GRAY if j == i else Color.GRAY)
+		VinceUI.recolor(tabs[j].button, Color.LIGHT_GRAY if j == i else VinceUI.GRAY)
 	tab_shown(i)
 
 ## Called when tab i is shown (QML's onVisibleChanged of each view).
@@ -100,10 +101,10 @@ func layout() -> void:
 		var w = tw * (0.33 if i == 1 else 0.335)
 		VinceUI.place(tabs[i].button, Vector2(x, 0), Vector2(w, th))
 		VinceUI.place(tabs[i].label, Vector2.ZERO, Vector2(w, th))
-		VinceUI.font_size(tabs[i].label, th * 0.45)
+		VinceUI.font_size(tabs[i].label, (th - tabs[i].label.text.length()) * 0.50)
 		x += w
 	VinceUI.place(page, Vector2((size.x - tw) * 0.5, th - 10), Vector2(tw, size.y))
-	VinceUI.place(watermark, Vector2.ZERO, Vector2(tw, size.y - th))
+	VinceUI.place(watermark, Vector2.ZERO, Vector2(tw, size.y))
 	var hw = size.x * 0.08
 	var hh = size.y * 0.20
 	VinceUI.place(handle, Vector2(-hw, (size.y - hh) * 0.5 - hh * handle_offset), Vector2(hw, hh))
@@ -113,11 +114,12 @@ func layout() -> void:
 	VinceUI.font_size(search_label, fs)
 	var lw = search_label.get_minimum_size().x
 	var m = size.x * 0.02
-	VinceUI.place(search_label, Vector2(m, size.y - m - fs * 1.4), Vector2(lw, fs * 1.4))
-	VinceUI.place(search, Vector2(m + lw, size.y - m - fs * 1.4), Vector2((size.x - lw) * 0.90 - m, fs * 1.4))
+	var lh = search_label.get_minimum_size().y
+	VinceUI.place(search_label, Vector2(m, size.y - m - lh), Vector2(lw, lh))
+	VinceUI.place(search, Vector2(m + lw, size.y - m - lh), Vector2((size.x - lw) * 0.90, lh))
 	for t in tabs:
 		if t.view:
-			view_layout(t.view, Vector2((size.x - tw) * 0.5, th + size.y * 0.01), Vector2(tw, size.y * 0.98 - th - fs * 2.0 - m))
+			view_layout(t.view, Vector2((size.x - tw) * 0.5, th + size.y * 0.01), Vector2(tw, size.y * 0.90))
 
 ## Places a tab's view in the page.
 func view_layout(view:Control, at:Vector2, view_size:Vector2) -> void:

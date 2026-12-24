@@ -60,7 +60,6 @@ func _refresh() -> void:
 	var th = h * 0.08
 	VinceUI.place(_tag, Vector2((w - tw) * 0.5 - 10, h - h * 0.10 - th), Vector2(tw, th))
 	VinceUI.place(_name, Vector2.ZERO, Vector2(tw, th))
-	VinceUI.font_size(_name, th * 0.5)
 	_name.text = chatter_name()
 	var show = state() == "Show"
 	if show != _shown:

@@ -69,7 +69,7 @@ func _ready() -> void:
 	Service.network_info.connect(_on_network_info)
 	Service.lobby_updated.connect(_on_lobby_updated)
 	Service.match_ready.connect(_on_match_ready)
-	Service.local_service_connected.connect(func(_up): _update_heart())
+	Service.connection_state.connect(func(_state): _update_heart())
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_host)

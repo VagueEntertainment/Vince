@@ -38,6 +38,5 @@ func _refresh() -> void:
 	_last = t
 	_text.text = t
 	VinceUI.animate(_back, "modulate:a", 1.0)
-	if _fadeout.is_stopped():  # QML's "running = true" doesn't restart a running timer
-		var ms = 400 * msg.length()
-		_fadeout.start((ms if ms > 1500 else ms + 1000) / 1000.0)
+	var ms = 400 * msg.length()  # starts over for each line: a QML timer does when its interval changes
+	_fadeout.start((ms if ms > 1500 else ms + 1000) / 1000.0)

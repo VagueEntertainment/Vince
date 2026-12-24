@@ -15,6 +15,7 @@ func _ready() -> void:
 	build(["Areas", "Address Book", "Find People"], "res://graphics/home.png", Color.BLACK, PLACEHOLDERS[0])
 	for i in 3:
 		var s = ScrollContainer.new()
+		s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		var v = VBoxContainer.new()
 		v.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -76,7 +77,7 @@ func _row_base(list:int, i:int, h:float) -> Array:
 	var w = lists[list].size.x * 0.98
 	var row = Control.new()
 	row.custom_minimum_size = Vector2(lists[list].size.x, h)
-	var back = VinceUI.rect(Color.LIGHT_GRAY if i % 2 == 0 else Color.DARK_GRAY, 0, Color.GRAY, 1)
+	var back = VinceUI.rect(Color.LIGHT_GRAY if i % 2 == 0 else Color.DARK_GRAY, 0, VinceUI.GRAY, 1)
 	back.modulate.a = 0.7
 	VinceUI.place(back, Vector2(lists[list].size.x * 0.02, 0), Vector2(w, h * 0.98))
 	row.add_child(back)
@@ -114,17 +115,17 @@ func _fill_rooms() -> void:
 		party.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		party.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		VinceUI.place(party, Vector2(x, 0), Vector2(w * 0.05, h))
-		var last = VinceUI.label(str(r.lastmessage), Color.BLACK, 13, true)
+		var last = VinceUI.label(str(r.lastmessage), Color.BLACK, VinceUI.TEXT, true)
 		VinceUI.place(last, Vector2(x + w * 0.05 + 3, 0), Vector2(w * 0.54, h * 0.6))
-		var names = VinceUI.label(str(r.party_names), Color.BLACK, 10, true)
+		var names = VinceUI.label(str(r.party_names), Color.BLACK, int((h * 0.98 - str(r.party_names).length()) * 0.2), true)
 		VinceUI.place(names, Vector2(x + w * 0.05 + 3, h * 0.6), Vector2(w * 0.54, h * 0.4))
-		var date = VinceUI.label(str(r.lastdate), Color.BLACK, 12, true)
+		var date = VinceUI.label(str(r.lastdate), Color.BLACK, VinceUI.TEXT, true)
 		VinceUI.place(date, Vector2(x + w * 0.59 + 6, 0), Vector2(w * 0.40, h))
 		for c in [party, last, names, date]:
 			row.add_child(c)
 		var room = str(r.room)
 		VinceUI.mouse_area(row, func(): Vince.roomid = room,
-			func(): VinceUI.recolor(back, null, Color.GOLD), func(): VinceUI.recolor(back, null, Color.GRAY))
+			func(): VinceUI.recolor(back, null, Color.GOLD), func(): VinceUI.recolor(back, null, VinceUI.GRAY))
 		var leave = _end_button(row, base[2], h, "res://graphics/edit-delete.svg", Color.LIGHT_GRAY, 5)
 		# The leave button only changes color, as in the original.
 		VinceUI.mouse_area(leave, Callable(), func(): VinceUI.recolor(leave, Color.RED), func(): VinceUI.recolor(leave, Color.DARK_GRAY))
@@ -145,16 +146,16 @@ func _fill_people(list:int, people:Array) -> void:
 		VinceUI.place(face, Vector2(x, 0), Vector2(h * 0.98, h * 0.98))
 		var name = VinceUI.label(str(p.name))
 		name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		VinceUI.place(name, Vector2(x + h + w * 0.25, 0), Vector2(w * 0.50, h))
+		VinceUI.place(name, Vector2(x + h * 0.98 + 3, 0), Vector2(w * 0.50, h))
 		var seen = VinceUI.label(str(p.lastseen))
 		seen.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		VinceUI.place(seen, Vector2(x + h + w * 0.75 + 3, 0), Vector2(w * 0.20, h))
+		VinceUI.place(seen, Vector2(x + h * 0.98 + w * 0.50 + 6, 0), Vector2(w * 0.20, h))
 		for c in [face, name, seen]:
 			row.add_child(c)
 		var theid = str(p.theid)
 		var pname = str(p.name)
 		var hover_in = func(): VinceUI.recolor(back, null, Color.GOLD)
-		var hover_out = func(): VinceUI.recolor(back, null, Color.GRAY)
+		var hover_out = func(): VinceUI.recolor(back, null, VinceUI.GRAY)
 		if list == ADDRESS:
 			VinceUI.mouse_area(row, func():
 				Vince.ui(&"request", {"state": "Show", "inviteid": theid, "invitename": pname, "type": 0})

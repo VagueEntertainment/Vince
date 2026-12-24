@@ -3,6 +3,10 @@ class_name VinceUI
 ## InOutQuad transitions every QML state change used.
 
 const TRANSITION = 0.2
+## QML's "gray". Godot's Color.GRAY is X11's, which is much lighter.
+const GRAY = Color.WEB_GRAY
+## The size of QML text that set none.
+const TEXT = 13
 
 static var _textures := {}
 
@@ -43,7 +47,7 @@ static func recolor(p:Panel, color = null, border_color = null) -> void:
 	p.add_theme_stylebox_override("panel", s)
 
 ## QML's Text.
-static func label(text := "", color := Color.BLACK, size := 14, wrap := false) -> Label:
+static func label(text := "", color := Color.BLACK, size := TEXT, wrap := false) -> Label:
 	var l = Label.new()
 	l.text = text
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,7 +59,7 @@ static func label(text := "", color := Color.BLACK, size := 14, wrap := false) -
 	return l
 
 static func font_size(c:Control, size:float) -> void:
-	c.add_theme_font_size_override("font_size", maxi(1, int(size)))
+	c.add_theme_font_size_override("font_size", maxi(1, roundi(size)))
 
 ## QML's Image. fit: Image.PreserveAspectFit; else PreserveAspectCrop.
 static func image(t:Texture2D, fit := true) -> TextureRect:

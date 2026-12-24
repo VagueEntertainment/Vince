@@ -13,6 +13,7 @@ var avathemediscription := "default discription"
 
 var _back: Panel
 var _image: TextureRect
+var _column: VBoxContainer
 var _title: Label
 var _lines: Array = []
 var _rule: Panel
@@ -25,16 +26,24 @@ func _ready() -> void:
 	add_child(_back)
 	_image = VinceUI.image(null)
 	_back.add_child(_image)
-	_title = VinceUI.label("", Color.WHITE, 14, true)
-	_back.add_child(_title)
-	for i in 4:
-		var l = VinceUI.label("", Color.WHITE, 12, true)
-		_back.add_child(l)
-		_lines.append(l)
+	_column = VBoxContainer.new()
+	_column.mouse_filter = MOUSE_FILTER_IGNORE
+	_back.add_child(_column)
+	_title = _text()
+	for i in 3:
+		_lines.append(_text())
 	_rule = VinceUI.rect(Color.WHITE, 0, Color.BLACK, 1)
-	_back.add_child(_rule)
+	_rule.size_flags_horizontal = SIZE_SHRINK_CENTER
+	_column.add_child(_rule)
+	_lines.append(_text())
 	get_parent().resized.connect(_layout)
 	_layout()
+
+func _text() -> Label:
+	var l = VinceUI.label("", Color.WHITE, VinceUI.TEXT, true)
+	l.clip_text = false
+	_column.add_child(l)
+	return l
 
 func set_state(s:String) -> void:
 	var show = s == "Show"
@@ -50,19 +59,12 @@ func _layout() -> void:
 	VinceUI.place(_image, Vector2(size.x * 0.01, 0), Vector2(iw, size.y))
 	var x = size.x * 0.01 + iw
 	var cw = size.x - iw
-	var gap = size.y * 0.01
-	var y = 0.0
+	_column.add_theme_constant_override("separation", int(size.y * 0.01))
+	VinceUI.place(_column, Vector2(x, 0), Vector2(cw, 0))
 	VinceUI.font_size(_title, size.y * 0.08)
-	VinceUI.place(_title, Vector2(x, y), Vector2(cw, size.y * 0.10))
-	y += size.y * 0.10 + gap
-	for i in 3:
-		VinceUI.font_size(_lines[i], size.y * 0.03)
-		VinceUI.place(_lines[i], Vector2(x, y), Vector2(cw, size.y * 0.05))
-		y += size.y * 0.05 + gap
-	VinceUI.place(_rule, Vector2(x + cw * 0.05, y), Vector2(cw * 0.90, size.y * 0.01))
-	y += size.y * 0.01 + gap
-	VinceUI.font_size(_lines[3], size.y * 0.03)
-	VinceUI.place(_lines[3], Vector2(x, y), Vector2(cw, size.y - y))
+	for l in _lines:
+		VinceUI.font_size(l, size.y * 0.03)
+	_rule.custom_minimum_size = Vector2(cw * 0.90, size.y * 0.01)
 	_refresh()
 
 func _refresh() -> void:

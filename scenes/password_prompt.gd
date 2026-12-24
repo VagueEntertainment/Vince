@@ -5,7 +5,7 @@ extends Panel
 var _field: LineEdit
 
 func _ready() -> void:
-	add_theme_stylebox_override("panel", VinceUI.box(Color.WHITE, 8, Color.GRAY, 6))
+	add_theme_stylebox_override("panel", VinceUI.box(Color.WHITE, 8, VinceUI.GRAY, 6))
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	v.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 16)

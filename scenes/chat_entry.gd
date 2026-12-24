@@ -18,6 +18,7 @@ func _ready() -> void:
 	_box.mouse_filter = MOUSE_FILTER_PASS
 	add_child(_box)
 	_field = VinceUI.field("Enter Text here")
+	_field.keep_editing_on_text_submit = true  # fix: after a line was sent, the next one couldn't be typed
 	_field.text_submitted.connect(func(_t): submit())
 	_box.add_child(_field)
 	_send = VinceUI.rect(Color.BLACK)
@@ -82,6 +83,10 @@ func submit() -> void:
 func _toggle_play() -> void:
 	if Vince.playing == 0:
 		Vince.playing = 1
+		if Vince.currentframe == 1:  # from the start: everyone back where a room opens, whatever the chat did since
+			for i in 4:
+				Vince.set_ava(i, "locale", 2 if i % 2 == 1 else 1)
+				Vince.set_ava(i, "emotion", "blank")
 		_restart_playback()
 		if chatbox:
 			chatbox.wipe = 1

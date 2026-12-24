@@ -18,12 +18,14 @@ func _ready() -> void:
 	add_child(_back)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	_back.add_child(_scroll)
 	_rows = VBoxContainer.new()
 	_rows.size_flags_horizontal = SIZE_EXPAND_FILL
 	_rows.add_theme_constant_override("separation", 0)
 	_scroll.add_child(_rows)
-	_room = VinceUI.label("", Color.BLACK, 12)
+	_room = VinceUI.label("", Color.BLACK)
+	_room.clip_text = false
 	add_child(_room)
 	# Chat_box.qml's two 10 ms timers, wipeit and checkfornew.
 	var t = Timer.new()
@@ -100,7 +102,7 @@ func _add_row(item:Dictionary) -> void:
 	row.mouse_filter = MOUSE_FILTER_IGNORE
 	var lor = int(item.get("LoR", 0))
 	var a = h * 0.90
-	var backing = VinceUI.rect(Color.BLACK, 0, Color.GRAY, 1)
+	var backing = VinceUI.rect(Color.BLACK, 0, VinceUI.GRAY, 1)
 	VinceUI.place(backing, Vector2(0 if lor == 0 else w - a, 0), Vector2(a, a))
 	backing.clip_contents = true
 	var face = VinceUI.image(VinceUI.avatar_tex(str(item.get("ava", "")), "chatbox.png"), false)

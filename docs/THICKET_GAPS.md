@@ -36,6 +36,7 @@ The QML app (now in `legacy/qml/`) used `openseed.js`, which polled PHP scripts 
 - Opening another room kept the last room's chatters in their seats.
 - During replay, each frame also showed the room's newest line (last_update) instead of the frame's.
 - An incoming request said "Asking <them> to join current room". It now says "<them> asks you to join their room". After a Join, the next request from the address book was also a Join.
+- A replay starts with everyone in their opening places. The original only moved this user back.
 - An empty line could be sent, and adding a contact twice made two rows.
 - Missing emotion images (wink, tounge, shock and others) leave the avatar blank, as QML did.
 

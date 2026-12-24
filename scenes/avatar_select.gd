@@ -13,6 +13,7 @@ func _ready() -> void:
 	build(["Avatars", "Backgrounds", "Shop"], "res://graphics/avatar.png", Color.WHITE, "Search for Artist or theme")
 	for i in 3:
 		var s = ScrollContainer.new()
+		s.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		var g = GridContainer.new()
 		g.add_theme_constant_override("h_separation", 0)

@@ -95,28 +95,33 @@ func _setup() -> void:
 	check("app registered", await _event("app_registered") != null)
 	mark("app_ready")
 
+## A screen by its unique name, or a node in it.
+func at(screen:String, node := "") -> Node:
+	var s = main.get_node("%" + screen)
+	return s.get_node("%" + node) if node != "" else s
+
 ## Starts the real app and makes this player's account through the Auth screen.
 func _start(name:String) -> bool:
 	check("app registered by setup", await until(func(): return marked("app_ready"), 90))
 	main = load("res://scenes/main.tscn").instantiate()
 	get_tree().root.add_child(main)
 	check("connected", await until(func(): return Service.local_service, 30))
-	check("Auth shows on first run", await until(func(): return main.os_connect.visible, 5))
-	main.os_connect._username.text = name
-	main.os_connect._email.text = name + "@example.com"
-	main.os_connect._password.text = PW
-	main.os_connect._on_okay()
-	check("recovery code shown", await until(func(): return main.os_connect._code_page.visible and main.os_connect._code.text != "", 30))
+	check("Auth shows on first run", await until(func(): return at("Auth").visible, 5))
+	at("Auth", "Username").text = name
+	at("Auth", "Email").text = name + "@example.com"
+	at("Auth", "Password").text = PW
+	at("Auth", "Okay").pressed.emit()
+	check("recovery code shown", await until(func(): return at("Auth", "CodePage").visible and at("Auth", "Code").text != "", 30))
 	check("logged in", await until(func(): return VinceNet.logged_in() and Vince.id != "", 30), Vince.id)
-	main.os_connect._code_page.get_child(3).pressed.emit()
-	check("Auth closes after the code is noted", await until(func(): return !main.os_connect.visible, 5))
+	at("Auth", "CodeNoted").pressed.emit()
+	check("Auth closes after the code is noted", await until(func(): return !at("Auth").visible, 5))
 	check("a first room is open", await until(func(): return Vince.roomid != " ", 5), Vince.roomid)
 	check("heart says Online", await until(func(): return Vince.heart == "Online", 5), Vince.heart)
 	return fails == 0
 
 func _say(text:String) -> void:
-	main.chat_entry._field.text = text
-	main.chat_entry.submit()
+	at("ChatEntry", "Line").text = text
+	at("ChatEntry", "Send").pressed.emit()
 
 func _has_line(text:String) -> bool:
 	return VinceDB.room_chats(Vince.roomid).any(func(r): return VinceDB.unescape(r.message) == text)
@@ -127,9 +132,9 @@ func _amy() -> void:
 	_say("hello before bob :)")
 	check("bob's account exists", await until(func(): return marked("bob_ready"), 120))
 	# Find People, then the address book's request
-	main.chat_controls.show_tab(2)
-	main.chat_controls.search.text = "bob" + tag.left(3)
-	main.chat_controls.search.text_changed.emit(main.chat_controls.search.text)
+	at("Rooms", "Tab3").pressed.emit()
+	at("Rooms", "Search").text = "bob" + tag.left(3)
+	at("Rooms", "Search").text_changed.emit(at("Rooms", "Search").text)
 	check("Find People finds bob by part of his name", await until(func(): return Vince.findpeeps.any(func(p): return p.name == "bob" + tag), 15),
 		Vince.findpeeps)
 	var bob = Vince.findpeeps.filter(func(p): return p.name == "bob" + tag)
@@ -138,9 +143,9 @@ func _amy() -> void:
 	VinceDB.add_address_book(bob[0].theid, bob[0].name, bob[0].avatar, bob[0].lastseen)
 	check("bob is in the address book", Vince.addressbook.size() == 1)
 	Vince.ui(&"request", {"state": "Show", "inviteid": bob[0].theid, "invitename": bob[0].name, "type": 0})
-	main.requests._on_ok()
+	at("Request", "Okay").pressed.emit()
 	check("the room gets a group", await until(func(): return VinceDB.group_of(Vince.roomid) != "", 30))
-	check("the request dialog closes once bob is invited", await until(func(): return main.requests.state == "Hide", 30))
+	check("the request dialog closes once bob is invited", await until(func(): return at("Request").state == "Hide", 30))
 	mark("invited", Vince.roomid)
 	check("amy and bob meet in the room's match", await until(func(): return VinceNet._session.get("state") == "match" and VinceNet._roster.size() >= 2, 120),
 		VinceNet._session)
@@ -156,14 +161,14 @@ func _bob() -> void:
 	mark("bob_ready")
 	check("amy invited bob", await until(func(): return marked("invited"), 180))
 	var room = read_mark("invited")
-	check("the Join dialog shows amy's request", await until(func(): return main.requests.state == "Show" and main.requests.type == 1, 30),
-		main.requests._title.text)
-	check("it names amy and her room", main.requests.invitename == "amy" + tag and main.requests.theroom == room, [main.requests.invitename, main.requests.theroom])
-	main.requests._on_ok()
+	check("the Join dialog shows amy's request", await until(func(): return at("Request").state == "Show" and at("Request").type == 1, 30),
+		at("Request", "Question").text)
+	check("it names amy and her room", at("Request").invitename == "amy" + tag and at("Request").theroom == room, [at("Request").invitename, at("Request").theroom])
+	at("Request", "Okay").pressed.emit()
 	check("bob opens amy's room", Vince.roomid == room)
 	check("bob and amy meet in the room's match", await until(func(): return VinceNet._session.get("state") == "match", 120), VinceNet._session)
 	check("amy's line from before bob came arrives by history sync", await until(func(): return _has_line("hello before bob :)"), 60))
 	_say("hi amy <3")
 	check("amy's live line arrives", await until(func(): return _has_line("live line from amy :D"), 60))
-	check("the dialog box shows it", await until(func(): return main.dialog._text.text.ends_with("live line from amy :D"), 5), main.dialog._text.text)
+	check("the dialog box shows it", await until(func(): return at("DialogBox", "Said").text.ends_with("live line from amy :D"), 5), at("DialogBox", "Said").text)
 	check(":D makes amy's avatar smile", Vince.ava[Vince.seat_of(Vince.currentid)].emotion == "largesmile", Vince.ava)

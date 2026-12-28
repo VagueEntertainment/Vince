@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://bs5wl8jgd5qu0"]
+
+[ext_resource type="Script" path="res://scenes/auth.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/thicket_sdk/imgs/thicket.png" id="2"]
+
+[node name="Auth" type="Panel"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+theme_type_variation = &"LoginBox"
+script = ExtResource("1")
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+modulate = Color(1, 1, 1, 0.2)
+texture = ExtResource("2")
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Login" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = -10.0
+alignment = 1
+theme_override_constants/separation = 9
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = "Thicket Connect"
+horizontal_alignment = 1
+
+[node name="Rule1" type="ColorRect" parent="Login"]
+custom_minimum_size = Vector2(0, 3)
+color = Color(0.827451, 0.827451, 0.827451, 1)
+mouse_filter = 2
+
+[node name="About" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = "VINCE uses the Thicket network for background services. Your password never leaves this device, and your email address is stored encrypted, so only you can read it. Everything else is done through your user ID."
+autowrap_mode = 3
+
+[node name="Rule2" type="ColorRect" parent="Login"]
+custom_minimum_size = Vector2(0, 3)
+color = Color(0.827451, 0.827451, 0.827451, 1)
+mouse_filter = 2
+
+[node name="UsernameLabel" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = "User Name"
+horizontal_alignment = 1
+
+[node name="Username" type="LineEdit" parent="Login"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+
+[node name="EmailLabel" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = "Email Address"
+horizontal_alignment = 1
+
+[node name="Email" type="LineEdit" parent="Login"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+
+[node name="PasswordLabel" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = "Password"
+horizontal_alignment = 1
+
+[node name="Password" type="LineEdit" parent="Login"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+placeholder_text = "at least 10 characters"
+secret = true
+
+[node name="Switch" type="Button" parent="Login"]
+unique_name_in_owner = true
+text = "I already have an account"
+theme_type_variation = &"LinkButtonFlat"
+
+[node name="Info" type="Label" parent="Login"]
+unique_name_in_owner = true
+text = ""
+visible = false
+theme_type_variation = &"ErrorLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Okay" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.9
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = -20.0
+offset_bottom = -20.0
+text = "Okay"
+clip_text = true
+action_mode = 0
+
+[node name="Cancel" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.9
+anchor_right = 0.2
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = -20.0
+text = "Cancel"
+clip_text = true
+action_mode = 0
+
+[node name="CodePage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.2
+anchor_right = 0.9
+anchor_bottom = 0.8
+visible = false
+theme_override_constants/separation = 16
+
+[node name="Head" type="Label" parent="CodePage"]
+text = "Your recovery code"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Why" type="Label" parent="CodePage"]
+text = "Write it down and keep it safe. It's the only way back into your account if you forget your password, and it won't be shown again."
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="Code" type="Label" parent="CodePage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CodeNoted" type="Button" parent="CodePage"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+text = "I've written it down"
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="text_changed" from="Login/Username" to="." method="_on_username_text_changed"]
+[connection signal="text_changed" from="Login/Email" to="." method="_on_email_text_changed"]
+[connection signal="text_submitted" from="Login/Password" to="." method="_on_password_text_submitted"]
+[connection signal="pressed" from="Login/Switch" to="." method="_on_switch_pressed"]
+[connection signal="pressed" from="Okay" to="." method="_on_okay_pressed"]
+[connection signal="pressed" from="Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="CodePage/CodeNoted" to="." method="_on_code_noted_pressed"]

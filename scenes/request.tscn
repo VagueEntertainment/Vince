@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dw0owqc1vq3ca"]
+
+[ext_resource type="Script" path="res://scenes/request.gd" id="1"]
+
+[node name="Request" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Back" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"RequestBack"
+
+[node name="Question" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.01
+anchor_right = 1.0
+anchor_bottom = 0.71
+horizontal_alignment = 1
+theme_type_variation = &"LightLabel"
+autowrap_mode = 3
+
+[node name="Cancel" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.014
+anchor_top = 0.79
+anchor_right = 0.455
+anchor_bottom = 0.986
+text = "Cancel"
+clip_text = true
+theme_type_variation = &"SoftButton"
+focus_mode = 0
+action_mode = 0
+
+[node name="Okay" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.545
+anchor_top = 0.79
+anchor_right = 0.986
+anchor_bottom = 0.986
+text = "Request"
+clip_text = true
+theme_type_variation = &"SoftButton"
+focus_mode = 0
+action_mode = 0
+
+[connection signal="pressed" from="Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="pressed" from="Okay" to="." method="_on_okay_pressed"]
+[connection signal="resized" from="." to="." method="_on_resized"]
